@@ -1,0 +1,25 @@
+export interface User {
+  _id: string;
+  name: string;
+  email: string;
+  role: 'admin' | 'sales';
+  token?: string;
+}
+
+export interface Lead {
+  _id: string;
+  name: string;
+  email: string;
+  status: 'New' | 'Contacted' | 'Qualified' | 'Lost';
+  source: 'Website' | 'Instagram' | 'Referral';
+  createdBy?: { _id: string; name: string; email: string };
+  createdAt: string;
+}
+
+export interface PaginationMeta {
+  total: number;
+  page: number;
+  totalPages: number;
+  hasNext: boolean;
+  hasPrev: boolean;
+}
